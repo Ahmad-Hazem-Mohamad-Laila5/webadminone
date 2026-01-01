@@ -3,6 +3,7 @@ import axios from "axios";
 import { backUrl } from "../App";
 import toast from "react-hot-toast";
 import { assets } from "../assets/assets";
+import { GoPackageDependents } from "react-icons/go";
 
 const Orders = ({ token }) => {
   const [orders, setOrders] = useState([]);
@@ -63,8 +64,8 @@ const Orders = ({ token }) => {
             <div className="flex flex-col lg:flex-row gap-4">
               {/* Icon */}
               <div className="flex-shrink-0">
-                <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
-                
+                <div className="w-15 h-15  mt-10 mr-2 bg-gray-100 rounded-lg flex items-center justify-center">
+                <GoPackageDependents className=" text-3xl"/>
                 </div>
               </div>
 

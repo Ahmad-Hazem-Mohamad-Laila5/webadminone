@@ -4,7 +4,7 @@ import axios from "axios";
 import { backUrl } from "../App";
 import toast from "react-hot-toast";
 
-const Add = ({token}) => {
+const Add = ({ token }) => {
   const [image1, setImage1] = useState(false);
   const [image2, setImage2] = useState(false);
   const [image3, setImage3] = useState(false);
@@ -36,26 +36,28 @@ const Add = ({token}) => {
       image3 && formData.append("image3", image3);
       image4 && formData.append("image4", image4);
 
-      const res = await axios.post(backUrl + "/api/product/add", formData,{headers:{token}});
+      const res = await axios.post(backUrl + "/api/product/add", formData, {
+        headers: { token },
+      });
       if (res.data.success) {
-        toast.success(res.data.message)
-        setName('')
-        setDescription('')
-        setImage1(false)
-        setImage2(false)
-        setImage3(false)
-        setImage4(false)
-        setPrice('')
+        toast.success(res.data.message);
+        setName("");
+        setDescription("");
+        setImage1(false);
+        setImage2(false);
+        setImage3(false);
+        setImage4(false);
+        setPrice("");
       } else {
-        toast.error(res.data.message)
+        toast.error(res.data.message);
       }
     } catch (error) {
       console.log(error);
-      toast.error(error.message)
+      toast.error(error.message);
     }
   };
   return (
-    <div>
+    <div className="w-full ml-7">
       <form
         onSubmit={onSubmitHandler}
         className=" flex flex-col w-full items-start gap-3"
@@ -284,10 +286,10 @@ const Add = ({token}) => {
             Add to bestseller
           </label>
         </div>
-        <button type="submit" className="w-28 py-3 pt-4 bg-black text-white">
-          ADD
-        </button>
-      </form>
+      </form>{" "}
+      <button type="submit" className="w-28 mt-4 py-3 pt-4 bg-black text-white">
+        ADD
+      </button>
     </div>
   );
 };
